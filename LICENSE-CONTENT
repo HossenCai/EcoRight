@@ -1,0 +1,45 @@
+# Content licence
+
+Unless a file says otherwise, the non-code content in this repository is
+licensed under the **Creative Commons Attribution 4.0 International License
+(CC BY 4.0)**.
+
+This covers:
+
+- `rules/` — the waste classification rules and operator guidance
+- `docs/` — documentation, store listing copy, release checklists
+- the text, illustrations and screenshots in `web/`, `brand/` and `docs/store/assets/`
+
+The software itself (Rust, TypeScript, and the HTML/CSS/JavaScript that make up
+the applications) is licensed under MIT OR Apache-2.0 — see `LICENSE-MIT` and
+`LICENSE-APACHE`.
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided you give appropriate credit, link to the licence, and
+indicate whether changes were made.
+
+Suggested attribution:
+
+    EcoRight — https://ecoright.net — CC BY 4.0
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## Original brand artwork
+
+The current EcoRight sorting-cell mark in `brand/icon*.svg` is independently
+constructed SVG geometry: a rounded six-sided cell with a check-shaped negative
+space. It replaces the former Ionicons leaf-derived mark. Its generated app,
+site and store icons, and the matching mark embedded in `web/site/assets/hero.svg`
+and `docs/store/assets/feature-graphic.svg`, are covered by this content licence.
+Construction and derivative paths are recorded in `brand/README.md`. This
+statement concerns the new mark, not the licensing of fonts or other dependencies.
+
+Copyright permission does not grant trademark rights or imply endorsement;
+see `TRADEMARKS.md`. The construction record is not a trademark clearance or a
+legal guarantee of non-infringement.
+
+## Rules supplied by another organisation
+
+`rules/` ships with a Singapore rule set as a starting point. If a deployment
+replaces it with rules supplied by a government agency or another organisation,
+those files remain subject to that organisation's terms, not this licence.

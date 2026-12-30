@@ -1,0 +1,103 @@
+# Build artifacts
+/target
+**/target
+node_modules
+**/node_modules
+.expo
+dist
+build
+
+# Runtime data (never commit user images or training data)
+/data
+/events/
+/backups/
+/settings/llm-pool.json
+/settings/rules.json
+/settings/rules.json.tmp
+/dataset
+# Local evaluation photos and reports can contain user data.
+/test-cases/
+/reports/
+/uploads
+*.log
+
+# Secrets
+.env
+.env.*
+/.api.env
+!.env.example
+
+# Raspberry Pi deployment artifacts (binary, staged assets, runtime data, cache)
+/deploy/pi/.env
+/deploy/pi/app/
+/deploy/pi/data/
+/deploy/pi/backups/
+/deploy/pi/.cache/
+# Native VPS build bundles and cache; production data lives outside the checkout.
+/deploy/vps/app/
+/deploy/vps/.cache/
+# Docker VPS private state stays out of Git.
+/deploy/vps_docker/.env
+/deploy/vps_docker/.api.env
+/deploy/vps_docker/data/
+/deploy/vps_docker/downloads/
+/deploy/vps_docker/backups/
+/deploy/vps_docker/.state/
+/deploy/vps_docker/.cache/
+# macOS deployment data and backups (configuration is covered by .env above).
+/deploy/macos/data/
+/deploy/macos/backups/
+# Real tunnel config and credentials stay on the Pi (never commit secrets).
+/deploy/pi/cloudflare/config.yml
+/deploy/pi/cloudflare/*.json
+
+# Android signing material — losing this keystore means you can never update
+# the app on Google Play. Back it up offline; never commit it.
+/mobile/ecoright-mobile/.credentials/
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.key
+*.pem
+**/keystore.properties
+**/service-account*.json
+
+# Raw agent transcripts (archived locally; may contain sensitive context)
+/session/claude-code/*.jsonl
+
+# Internal working material — kept outside the public repository
+/session/
+/archive/
+
+# Generated native projects (regenerate with: npx expo prebuild --platform android)
+/mobile/ecoright-mobile/android/
+/mobile/ecoright-mobile/ios/
+
+# Signed build artifacts
+/mobile/ecoright-mobile/builds/
+
+# Release bundles produced by scripts/release-web.sh
+/builds/
+
+# APK published on ecoright.net — large binary, copied to the server instead
+/downloads/*.apk
+/downloads/*.ipa
+
+# Raw phone/browser screenshots; publish cropped README copies under docs/assets/screenshots/.
+/screenshot/
+
+# Local website review reports and browser profiles
+/.taste-skill/
+
+# OS / editor
+.DS_Store
+.idea
+.vscode
+
+# Python bytecode (helper scripts)
+__pycache__/
+*.pyc
+
+# Archives (kept locally; snapshot tarballs are large)
+/archive/*/source-snapshot.tar.gz

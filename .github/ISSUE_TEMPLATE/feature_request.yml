@@ -1,0 +1,45 @@
+name: Feature request
+description: Propose a change in behaviour, a new surface, or a new rule set
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the situation, not the solution. Who runs into it, and when?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Including workarounds you already use.
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Which part does this touch?
+      options:
+        - Classification quality / prompts
+        - Rules and jurisdiction support
+        - Web app
+        - Admin console
+        - Mobile app
+        - API / deployment
+        - Documentation
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      description: These are deliberate design choices. Tick the ones this proposal respects.
+      options:
+        - label: No third-party analytics or tracking scripts.
+        - label: Bin names, categories and policy stay in the rule data, not in code.
+        - label: No new mandatory cloud service for self-hosted deployments.

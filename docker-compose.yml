@@ -1,0 +1,70 @@
+services:
+  # Backend API + admin UI at /admin/. It does not serve the consumer pages and
+  # never exposes uploads/ directly.
+  ecoright-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecoright-api
+    restart: unless-stopped
+    ports:
+      - "${API_BIND:-127.0.0.1}:${API_PORT:-3006}:3006"
+    environment:
+      - RUST_LOG=info
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      # Set these in .env. A local OpenAI-compatible server needs no key; from
+      # inside the container, use a hostname or IP the container can reach.
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_TIMEOUT=${LLM_TIMEOUT:-60}
+      - LLM_MAX_RETRIES=${LLM_MAX_RETRIES:-3}
+      - ECORIGHT_BIND=0.0.0.0
+      - ECORIGHT_DATA_DIR=/app
+      - ADMIN_TOKEN=${ADMIN_TOKEN:?Set ADMIN_TOKEN in .env before starting Compose}
+      - ECORIGHT_STORE_UNCONSENTED=${ECORIGHT_STORE_UNCONSENTED:-false}
+      - ECORIGHT_DEFAULT_CONSENT=${ECORIGHT_DEFAULT_CONSENT:-false}
+      - ECORIGHT_STORE_PROMPT=${ECORIGHT_STORE_PROMPT:-true}
+      - ECORIGHT_STORE_RAW_RESPONSE=${ECORIGHT_STORE_RAW_RESPONSE:-true}
+    volumes:
+      - ./uploads:/app/uploads
+      - ./dataset:/app/dataset
+      # Keeps the admin's model-pool selection across container rebuilds.
+      - ecoright-settings:/app/settings
+      - ./rules:/app/rules:ro
+    networks:
+      - ecoright-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Consumer web on :8086; nginx refuses admin UI, admin API and evaluation paths
+  ecoright-web:
+    image: nginx:alpine
+    container_name: ecoright-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8086}:80"
+    volumes:
+      - ./web/index.html:/usr/share/nginx/html/index.html:ro
+      - ./web/assets:/usr/share/nginx/html/assets:ro
+      # Marketing site for ecoright.net (served by the second server block).
+      - ./web/site:/usr/share/nginx/html/site:ro
+      # Drop the signed APK here as downloads/ecoright-latest.apk.
+      - ./downloads:/usr/share/nginx/html/downloads:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - ecoright-api
+    networks:
+      - ecoright-network
+
+
+networks:
+  ecoright-network:
+    driver: bridge
+
+volumes:
+  ecoright-settings:

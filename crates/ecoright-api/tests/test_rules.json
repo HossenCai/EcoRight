@@ -1,0 +1,49 @@
+{
+  "test_cases": [
+    {
+      "image": "test_images/plastic_bottle_clean.jpg",
+      "expected": {
+        "item": "plastic bottle",
+        "category": "Recyclable",
+        "bin": "Blue bin",
+        "confidence_threshold": 0.6
+      }
+    },
+    {
+      "image": "test_images/pizza_box_greasy.jpg",
+      "expected": {
+        "item": "pizza box",
+        "category": "Non-recyclable",
+        "bin": "Black bin",
+        "confidence_threshold": 0.6
+      }
+    },
+    {
+      "image": "test_images/glass_bottle_clean.jpg",
+      "expected": {
+        "item": "glass bottle",
+        "category": "Recyclable",
+        "bin": "Blue bin",
+        "confidence_threshold": 0.6
+      }
+    },
+    {
+      "image": "test_images/battery.jpg",
+      "expected": {
+        "item": "battery",
+        "category": "Special",
+        "bin": "E-waste collection",
+        "confidence_threshold": 0.6
+      }
+    },
+    {
+      "image": "test_images/diaper.jpg",
+      "expected": {
+        "item": "diaper",
+        "category": "Non-recyclable",
+        "bin": "Black bin",
+        "confidence_threshold": 0.6
+      }
+    }
+  ]
+}

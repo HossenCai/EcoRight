@@ -1,0 +1,5 @@
+# Keep the build context tiny: the image only needs these two files, and the
+# context must never include data/, uploads or the staged app.
+*
+!api.Dockerfile
+!entrypoint.sh

@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoRight — Know your bin, instantly.</title>
+<meta name="description" content="Photo-based waste sorting for Singapore. Find the right bin, understand why, and sort with confidence.">
+<meta name="theme-color" content="#0F766E">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="ecoright-version" content="0.1.0">
+<link rel="canonical" href="https://ecoright.net/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EcoRight — Know your bin, instantly.">
+<meta property="og:description" content="Take a photo of what you're about to throw away. EcoRight tells you the right bin and explains why.">
+<meta property="og:image" content="https://ecoright.net/assets/hero.png">
+<meta property="og:url" content="https://ecoright.net/">
+<link rel="icon" href="assets/favicon.svg?v=f986702ef950" sizes="any" type="image/svg+xml">
+<style>
+  :root {
+    --brand: #0F766E;
+    --brand-dark: #0B5F58;
+    --ink: #10231F;
+    --ink-soft: #2C423C;
+    --muted: #5D6F69;
+    --bg: #F4F6F1;
+    --surface: #FFFFFF;
+    --line: #DDE6DF;
+    --soft: #E6F4F0;
+    --radius: 16px;
+    --wrap: 1080px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+  footer.site a:focus-visible { outline-color: #9FE3D6; }
+  [data-release-details] { overflow-wrap: anywhere; }
+  [data-release-details] code { font-size: 13px; }
+  footer.site a { display: inline-block; padding: 4px 0; text-underline-offset: 4px; }
+  .btn { transition: transform .15s ease, background-color .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+  html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 84px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+      "PingFang SC", "Microsoft YaHei", "Noto Sans Tamil", "Noto Sans Malayalam", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--brand); }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+
+  header.site {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(244, 246, 241, .92);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 19px; letter-spacing: -0.4px;
+    color: var(--ink); text-decoration: none;
+  }
+  .brand svg { width: 30px; height: 30px; color: var(--brand); }
+  nav.links { display: flex; gap: 22px; margin-left: 12px; }
+  nav.links a { color: var(--ink-soft); text-decoration: none; font-size: 15px; font-weight: 500; }
+  nav.links a:hover { color: var(--brand); }
+  .langs { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+  .langs button {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    font: inherit; font-size: 14px; padding: 6px 9px; border-radius: 9px; cursor: pointer;
+  }
+  .langs button:hover { background: var(--soft); color: var(--brand-dark); }
+  .langs button[aria-pressed="true"] {
+    background: var(--surface); border-color: var(--line); color: var(--brand-dark); font-weight: 600;
+  }
+
+  .hero { padding: 64px 0 56px; }
+  .hero .grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--brand); background: var(--soft);
+    padding: 6px 10px; border-radius: 999px;
+  }
+  h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.08; letter-spacing: -1.4px; margin: 18px 0 14px; }
+  .lede { font-size: 18px; color: var(--ink-soft); max-width: 34em; margin: 0 0 26px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.primary:hover { background: var(--brand-dark); }
+  .btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--brand); color: var(--brand-dark); }
+  .btn.disabled { opacity: .5; pointer-events: none; }
+  .badges { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+  .hero-art { border-radius: 20px; overflow: hidden; box-shadow: 0 18px 50px rgba(16, 35, 31, .18); }
+
+  section.block { padding: 72px 0; }
+  section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kicker { color: var(--brand); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.8px; line-height: 1.15; margin: 0 0 10px; }
+  .sub { color: var(--muted); font-size: 17px; max-width: 40em; margin: 0 0 34px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .step .n {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--soft); color: var(--brand-dark);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; margin-bottom: 14px;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.2px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  section.alt .card { background: var(--bg); }
+  .card .ico {
+    width: 38px; height: 38px; border-radius: 11px; background: var(--soft); color: var(--brand);
+    display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  }
+  .card .ico svg { width: 20px; height: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -0.2px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .dl { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .dl h3 { margin: 0 0 6px; font-size: 18px; }
+  .dl p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+  .dl .btn { margin-top: auto; justify-content: center; }
+  .dl .note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .dl .missing { margin: 12px 0 0; font-size: 13px; color: var(--brand-dark); background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+  .dl.soon { background: var(--bg); }
+
+  .privacy-box {
+    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+    background: var(--soft); border: 1px solid #CFE7DF; border-radius: 20px; padding: 28px;
+  }
+  .privacy-box h2 { margin: 0 0 8px; font-size: 22px; }
+  .privacy-box p { margin: 0; color: var(--ink-soft); max-width: 46em; }
+
+  details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; margin: 0 0 10px; }
+  details.faq summary {
+    cursor: pointer; list-style: none; font-weight: 600; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "+"; color: var(--brand); font-size: 20px; line-height: 1; }
+  details.faq[open] summary::after { content: "–"; }
+  details.faq p { margin: 0 0 16px; color: var(--muted); }
+
+  footer.site { background: var(--ink); color: #D9E5E0; padding: 40px 0; margin-top: 0; }
+  footer.site .row { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: flex-start; }
+  footer.site a { color: #9FE3D6; }
+  footer.site p { margin: 6px 0; font-size: 14px; }
+  footer.site .fine { color: #9AB0A9; font-size: 13px; max-width: 46em; }
+
+  @media (max-width: 900px) {
+    .hero .grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-art { order: -1; }
+    nav.links { display: none; }
+    .steps, .cards, .downloads { grid-template-columns: 1fr; }
+    .privacy-box { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .bar { height: auto; padding: 10px 0; flex-wrap: wrap; }
+    .langs { margin-left: 0; width: 100%; }
+    section.block { padding: 52px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="EcoRight">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true">
+        <path data-brand-mark fill="currentColor" fill-rule="evenodd" d="M480 208 Q512 190 544 208 L784 346 Q816 364 816 400 V624 Q816 660 784 678 L544 816 Q512 834 480 816 L240 678 Q208 660 208 624 V400 Q208 364 240 346 Z M304 500 L384 420 L472 508 L660 320 L740 400 L472 668 Z"/>
+      </svg>
+      EcoRight
+    </a>
+    <nav class="links">
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#download" data-i18n="nav.download">Download</a>
+      <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+      <a href="https://github.com/HossenCai/EcoRight">GitHub</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      <button type="button" data-lang="ms" aria-pressed="false">Bahasa Melayu</button>
+      <button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero.eyebrow">Waste sorting for Singapore</span>
+        <h1 data-i18n="hero.title">Know your bin, instantly.</h1>
+        <p class="lede" data-i18n="hero.sub">Take a photo of what you're about to throw away. EcoRight tells you the right bin and explains why — in English, 中文, Bahasa Melayu or தமிழ்.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://app.ecoright.net/" data-i18n="hero.web">Open the web app</a>
+          <a class="btn ghost" href="https://github.com/HossenCai/EcoRight" data-i18n="hero.source">View the source</a>
+        </div>
+        <p class="badges" data-i18n="hero.badges">Free · No account · No ads</p>
+      </div>
+      <div class="hero-art">
+        <img src="assets/hero.svg" width="1200" height="800" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="how">
+    <div class="wrap">
+      <p class="kicker" data-i18n="how.kicker">How it works</p>
+      <h2 data-i18n="how.title">Three steps, a few seconds</h2>
+      <p class="sub" data-i18n="how.sub">No sign-up, no setup. Open the app and point your camera.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <h3 data-i18n="how.s1t">Snap a photo</h3>
+          <p data-i18n="how.s1d">Use the camera or pick an image from your library.</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <h3 data-i18n="how.s2t">Get the answer</h3>
+          <p data-i18n="how.s2d">EcoRight identifies the item and names the bin: blue recycling, black/grey general waste, or a special drop-off.</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <h3 data-i18n="how.s3t">Know the why</h3>
+          <p data-i18n="how.s3d">Read the reason and the preparation steps — rinse it, flatten it, remove the lid — and ask a follow-up if you're unsure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <p class="kicker" data-i18n="feat.kicker">Features</p>
+      <h2 data-i18n="feat.title">Built for real household waste</h2>
+      <p class="sub" data-i18n="feat.sub">Not a lookup table: every answer explains itself.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/></svg></span>
+          <h3 data-i18n="feat.f1t">The right bin</h3>
+          <p data-i18n="feat.f1d">Blue recycling, black/grey general waste, and special drop-off points for e-waste and bulky items.</p>
+        </div>
+        <div class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg></span>
+          <h3 data-i18n="feat.f2t">Explains the reason</h3>
+          <p data-i18n="feat.f2d">Not just a colour — why the item belongs there and what to do before binning it.</p>
+        </div>
+        <div class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></span>
+          <h3 data-i18n="feat.f3t">Handles mixed items</h3>
+          <p data-i18n="feat.f3d">A pizza box with crusts is not the same as a clean one. EcoRight tells you which case you're in.</p>
+        </div>
+        <div class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-4-.9L3 21l1.9-4.6a8.3 8.3 0 0 1-.9-3.9 8.4 8.4 0 0 1 8.5-8.4 8.4 8.4 0 0 1 8.5 8.4Z"/></svg></span>
+          <h3 data-i18n="feat.f4t">Ask a follow-up</h3>
+          <p data-i18n="feat.f4d">“What if it's covered in food?” Re-check the same item with one more question.</p>
+        </div>
+        <div class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/></svg></span>
+          <h3 data-i18n="feat.f5t">History and insights</h3>
+          <p data-i18n="feat.f5d">Every scan saved and searchable, plus a summary of what you throw away and how much is recyclable.</p>
+        </div>
+        <div class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3Z"/></svg></span>
+          <h3 data-i18n="feat.f6t">Private by default</h3>
+          <p data-i18n="feat.f6d">No account, no ads. Photos are re-encoded before upload, and training use is opt-in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="download">
+    <div class="wrap">
+      <p class="kicker" data-i18n="dl.kicker">Download</p>
+      <h2 data-i18n="dl.title">Web, Android and iOS</h2>
+      <p class="sub"><span data-i18n="dl.sub">One open-source version across platforms:</span> <strong>v<span data-source-version>0.1.0</span></strong>.</p>
+      <div class="downloads">
+        <div class="dl">
+          <h3 data-i18n="dl.webTitle">Web version</h3>
+          <p data-i18n="dl.webText">Runs in any modern browser. Nothing to install, works on phone and desktop.</p>
+          <a class="btn primary" href="https://app.ecoright.net/" data-i18n="dl.webBtn">Open app.ecoright.net</a>
+        </div>
+        <div class="dl">
+          <h3 data-i18n="dl.apkTitle">Android APK</h3>
+          <p data-i18n="dl.apkText">Install the APK after a verified build is published here.</p>
+          <a class="btn primary" data-download="android" data-i18n="dl.apkBtn" hidden>Download APK</a>
+          <p class="note" data-release-details="android" hidden><span data-release-size></span> · SHA-256: <code data-release-sha></code></p>
+          <p class="note" data-i18n="dl.apkNote">Android may ask you to allow installation from this site. Check the release checksum before installing.</p>
+          <p class="missing" data-download-missing="android" data-i18n="dl.apkMissing">The new APK is not available here yet. Use the web app or build from source.</p>
+        </div>
+        <div class="dl">
+          <h3 data-i18n="dl.iosTitle">iPhone / iPad</h3>
+          <p data-i18n="dl.iosText">The iOS source uses the same version. An IPA needs compatible signing and provisioning to install.</p>
+          <a class="btn primary" data-download="ios" data-i18n="dl.iosBtn" hidden>Download IPA</a>
+          <p class="note" data-release-details="ios" hidden><span data-release-size></span> · SHA-256: <code data-release-sha></code></p>
+          <p class="note" data-ios-installation hidden></p>
+          <p class="missing" data-download-missing="ios" data-i18n="dl.iosMissing">The new IPA is not available here yet. Build from source; there is no App Store listing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="privacy">
+    <div class="wrap">
+      <div class="privacy-box">
+        <div>
+          <p class="kicker" data-i18n="privacy.kicker">Privacy</p>
+          <h2 data-i18n="privacy.title">Your photo, used only to answer your question</h2>
+          <p data-i18n="privacy.text">Photos are sent to our server and to NVIDIA NIM (cloud inference) to identify the item. Using your scans to improve EcoRight is opt-in and off by default. You can delete any scan, or all of them, from Settings.</p>
+        </div>
+        <a class="btn ghost" href="/privacy" data-i18n="privacy.link">Read the full privacy policy</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="faq">
+    <div class="wrap">
+      <h2 data-i18n="faq.title">Questions</h2>
+      <div style="margin-top:26px">
+        <details class="faq">
+          <summary data-i18n="faq.q1">Do I need an account?</summary>
+          <p data-i18n="faq.a1">No. EcoRight creates no account, shows no ads, and does not track you across other apps or websites.</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="faq.q2">Which bins does it know?</summary>
+          <p data-i18n="faq.a2">Singapore's blue recycling bin, the black/grey general waste bin, and special drop-off points for e-waste and large items.</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="faq.q3">Does it work offline?</summary>
+          <p data-i18n="faq.a3">Classification needs a connection. Your recent scans are cached on the device so history still opens when the server is unreachable.</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="faq.q4">What happens to my photos?</summary>
+          <p data-i18n="faq.a4">They are sent to our server and an AI provider only to classify the item. With your permission we keep them to improve the model; you can delete them at any time.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <div>
+      <p><strong>EcoRight · v<span data-source-version>0.1.0</span></strong></p>
+      <p><a href="https://github.com/HossenCai/EcoRight" data-i18n="foot.source">View the source on GitHub</a></p>
+      <p><a href="https://github.com/HossenCai/EcoRight/releases" data-i18n="foot.releases">Builds and release notes</a></p>
+      <p><a href="/privacy" data-i18n="foot.privacy">Privacy policy</a></p>
+      <p><span data-i18n="foot.contact">Contact</span>: <a href="mailto:hossen.cai@gmail.com">hossen.cai@gmail.com</a></p>
+    </div>
+    <div>
+      <p class="fine" data-i18n="foot.open">Open source: code under MIT OR Apache-2.0; content under CC BY 4.0. Brand use has separate terms.</p>
+      <p><a href="https://github.com/HossenCai/EcoRight#license" data-i18n="foot.license">Read the license terms</a></p>
+      <p class="fine" data-i18n="foot.disclaimer">EcoRight is a guide, not a rulebook. Local rules can change — when in doubt, check with your local council or waste management authority.</p>
+      <p class="fine" data-i18n="foot.rights">© 2026 EcoRight</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  en: {
+    "nav.how": "How it works", "nav.features": "Features", "nav.download": "Download", "nav.privacy": "Privacy",
+    "hero.eyebrow": "Waste sorting for Singapore",
+    "hero.title": "Know your bin, instantly.",
+    "hero.sub": "Take a photo of what you're about to throw away. EcoRight tells you the right bin and explains why — in English, 中文, Bahasa Melayu or தமிழ்.",
+    "hero.web": "Open the web app", "hero.apk": "Download for Android",
+    "hero.badges": "Free · No account · No ads",
+    "how.kicker": "How it works", "how.title": "Three steps, a few seconds",
+    "how.sub": "No sign-up, no setup. Open the app and point your camera.",
+    "how.s1t": "Snap a photo", "how.s1d": "Use the camera or pick an image from your library.",
+    "how.s2t": "Get the answer", "how.s2d": "EcoRight identifies the item and names the bin: blue recycling, black/grey general waste, or a special drop-off.",
+    "how.s3t": "Know the why", "how.s3d": "Read the reason and the preparation steps — rinse it, flatten it, remove the lid — and ask a follow-up if you're unsure.",
+    "feat.kicker": "Features", "feat.title": "Built for real household waste",
+    "feat.sub": "Not a lookup table: every answer explains itself.",
+    "feat.f1t": "The right bin", "feat.f1d": "Blue recycling, black/grey general waste, and special drop-off points for e-waste and bulky items.",
+    "feat.f2t": "Explains the reason", "feat.f2d": "Not just a colour — why the item belongs there and what to do before binning it.",
+    "feat.f3t": "Handles mixed items", "feat.f3d": "A pizza box with crusts is not the same as a clean one. EcoRight tells you which case you're in.",
+    "feat.f4t": "Ask a follow-up", "feat.f4d": "“What if it's covered in food?” Re-check the same item with one more question.",
+    "feat.f5t": "History and insights", "feat.f5d": "Every scan saved and searchable, plus a summary of what you throw away and how much is recyclable.",
+    "feat.f6t": "Private by default", "feat.f6d": "No account, no ads. Photos are re-encoded before upload, and training use is opt-in.",
+    "dl.kicker": "Download", "dl.title": "Web, Android and iOS",
+    "dl.sub": "One open-source version across platforms:",
+    "dl.webTitle": "Web version", "dl.webText": "Runs in any modern browser. Nothing to install, works on phone and desktop.",
+    "dl.webBtn": "Open app.ecoright.net",
+    "dl.apkTitle": "Android APK", "dl.apkText": "Install the APK after a verified build is published here.",
+    "dl.apkBtn": "Download APK",
+    "dl.apkNote": "Android may ask you to allow installation from this site. Check the release checksum before installing.",
+    "dl.apkMissing": "The new APK is not available here yet. Use the web app or build from source.",
+    "dl.iosTitle": "iPhone / iPad", "dl.iosText": "The iOS source uses the same version. An IPA needs compatible signing and provisioning to install.",
+    "dl.iosBtn": "Download IPA",
+    "dl.iosMissing": "The new IPA is not available here yet. Build from source; there is no App Store listing.",
+    "hero.source": "View the source",
+    "foot.source": "View the source on GitHub", "foot.releases": "Builds and release notes",
+    "foot.open": "Open source: code under MIT OR Apache-2.0; content under CC BY 4.0. Brand use has separate terms.",
+    "foot.license": "Read the license terms",
+    "privacy.kicker": "Privacy", "privacy.title": "Your photo, used only to answer your question",
+    "privacy.text": "Photos are sent to our server and to NVIDIA NIM (cloud inference) to identify the item. Using your scans to improve EcoRight is opt-in and off by default. You can delete any scan, or all of them, from Settings.",
+    "privacy.link": "Read the full privacy policy",
+    "faq.title": "Questions",
+    "faq.q1": "Do I need an account?", "faq.a1": "No. EcoRight creates no account, shows no ads, and does not track you across other apps or websites.",
+    "faq.q2": "Which bins does it know?", "faq.a2": "Singapore's blue recycling bin, the black/grey general waste bin, and special drop-off points for e-waste and large items.",
+    "faq.q3": "Does it work offline?", "faq.a3": "Classification needs a connection. Your recent scans are cached on the device so history still opens when the server is unreachable.",
+    "faq.q4": "What happens to my photos?", "faq.a4": "They are sent to our server and an AI provider only to classify the item. With your permission we keep them to improve the model; you can delete them at any time.",
+    "foot.disclaimer": "EcoRight is a guide, not a rulebook. Local rules can change — when in doubt, check with your local council or waste management authority.",
+    "foot.contact": "Contact", "foot.privacy": "Privacy policy", "foot.rights": "© 2026 EcoRight"
+  },
+  zh: {
+    "nav.how": "使用方法", "nav.features": "功能", "nav.download": "下载", "nav.privacy": "隐私",
+    "hero.eyebrow": "新加坡垃圾分类助手",
+    "hero.title": "拍一张，就知道扔哪。",
+    "hero.sub": "对着要扔的东西拍张照，EcoRight 告诉你该进哪个桶，并解释原因——支持 English、中文、Bahasa Melayu 和 தமிழ்。",
+    "hero.web": "打开网页版", "hero.apk": "下载 Android 版",
+    "hero.badges": "免费 · 无需账号 · 无广告",
+    "how.kicker": "使用方法", "how.title": "三步，几秒钟",
+    "how.sub": "不用注册，不用设置。打开应用，对准物品就行。",
+    "how.s1t": "拍照", "how.s1d": "用相机拍摄，或从相册里选择一张图片。",
+    "how.s2t": "得到答案", "how.s2d": "EcoRight 识别物品并指出该扔的桶：蓝色回收桶、黑/灰普通垃圾桶，或特殊回收点。",
+    "how.s3t": "了解原因", "how.s3d": "看清原因和处理步骤——冲洗、压扁、去掉瓶盖——拿不准还可以继续追问。",
+    "feat.kicker": "功能", "feat.title": "为真实的家庭垃圾设计",
+    "feat.sub": "不是查表：每个答案都会解释自己。",
+    "feat.f1t": "正确的桶", "feat.f1d": "蓝色回收桶、黑/灰普通垃圾桶，以及电子垃圾和大件物品的特殊回收点。",
+    "feat.f2t": "讲清原因", "feat.f2d": "不只告诉你颜色，还说明为什么，以及丢弃前要做什么。",
+    "feat.f3t": "处理混合物品", "feat.f3d": "带残渣的披萨盒和干净的披萨盒不是一回事，EcoRight 会区分。",
+    "feat.f4t": "可以追问", "feat.f4d": "“上面沾了食物怎么办？”补一句话，重新判断同一件物品。",
+    "feat.f5t": "历史与洞察", "feat.f5d": "每次扫描都会保存、可搜索，还能看到你扔了什么、多少可以回收。",
+    "feat.f6t": "默认保护隐私", "feat.f6d": "无账号、无广告。上传前重新编码照片，是否用于改进模型完全由你决定。",
+    "dl.kicker": "下载", "dl.title": "Web、Android 和 iOS",
+    "dl.sub": "各端采用统一的开源版本：",
+    "dl.webTitle": "网页版", "dl.webText": "任何现代浏览器都能用，无需安装，手机和电脑都支持。",
+    "dl.webBtn": "打开 app.ecoright.net",
+    "dl.apkTitle": "Android APK", "dl.apkText": "此处发布经过核验的新构建后，即可下载安装 APK。",
+    "dl.apkBtn": "下载 APK",
+    "dl.apkNote": "Android 可能会提示允许从此站点安装。安装前请核对发布文件的校验和。",
+    "dl.apkMissing": "新版 APK 尚未在此提供。请使用网页版，或从源码构建。",
+    "dl.iosTitle": "iPhone / iPad", "dl.iosText": "iOS 源码使用相同版本号。安装 IPA 需要相应的签名和描述文件支持。",
+    "dl.iosBtn": "下载 IPA",
+    "dl.iosMissing": "新版 IPA 尚未在此提供，可从源码构建；目前没有 App Store 上架版本。",
+    "hero.source": "查看开源代码",
+    "foot.source": "在 GitHub 查看源码", "foot.releases": "安装包与发布说明",
+    "foot.open": "开源授权：代码采用 MIT 或 Apache-2.0，内容采用 CC BY 4.0；品牌使用另有规则。",
+    "foot.license": "阅读授权条款",
+    "privacy.kicker": "隐私", "privacy.title": "你的照片，只用来回答你的问题",
+    "privacy.text": "照片会发送到我们的服务器和 NVIDIA NIM（云端推理）用于识别物品。是否允许用你的扫描改进 EcoRight 完全由你决定，默认关闭。可以随时在设置中删除单条或全部扫描。",
+    "privacy.link": "阅读完整隐私政策",
+    "faq.title": "常见问题",
+    "faq.q1": "需要注册账号吗？", "faq.a1": "不需要。EcoRight 不创建账号、不展示广告，也不会跨应用或跨网站追踪你。",
+    "faq.q2": "支持哪些桶？", "faq.a2": "新加坡的蓝色回收桶、黑/灰普通垃圾桶，以及电子垃圾和大件物品的特殊回收点。",
+    "faq.q3": "可以离线使用吗？", "faq.a3": "识别需要联网。最近的扫描会缓存在设备上，服务器不可达时仍能查看历史。",
+    "faq.q4": "我的照片会被怎么处理？", "faq.a4": "只用于识别物品，发送到我们的服务器和 AI 服务商。经你同意才会保留用于改进模型，且随时可以删除。",
+    "foot.disclaimer": "EcoRight 是参考工具，不是法规。各地规则会变化，如有疑问请以当地市政或废弃物管理机构为准。",
+    "foot.contact": "联系我们", "foot.privacy": "隐私政策", "foot.rights": "© 2026 EcoRight"
+  },
+  ms: {
+    "nav.how": "Cara guna", "nav.features": "Ciri", "nav.download": "Muat turun", "nav.privacy": "Privasi",
+    "hero.eyebrow": "Pengasingan sisa untuk Singapura",
+    "hero.title": "Kenali tong anda, serta-merta.",
+    "hero.sub": "Ambil foto barang yang hendak dibuang. EcoRight memberitahu tong yang betul dan menjelaskan sebabnya — dalam English, 中文, Bahasa Melayu atau தமிழ்.",
+    "hero.web": "Buka aplikasi web", "hero.apk": "Muat turun untuk Android",
+    "hero.badges": "Percuma · Tanpa akaun · Tanpa iklan",
+    "how.kicker": "Cara guna", "how.title": "Tiga langkah, beberapa saat",
+    "how.sub": "Tiada pendaftaran, tiada persediaan. Buka aplikasi dan halakan kamera.",
+    "how.s1t": "Ambil foto", "how.s1d": "Gunakan kamera atau pilih imej daripada galeri.",
+    "how.s2t": "Dapatkan jawapan", "how.s2d": "EcoRight mengenal pasti barang dan menamakan tong: tong kitar semula biru, tong sisa am hitam/kelabu, atau tempat buang khas.",
+    "how.s3t": "Fahami sebabnya", "how.s3d": "Baca sebab dan langkah penyediaan — bilas, leperkan, buang penutup — dan tanya semula jika masih tidak pasti.",
+    "feat.kicker": "Ciri", "feat.title": "Dibina untuk sisa rumah sebenar",
+    "feat.sub": "Bukan jadual carian: setiap jawapan menjelaskan dirinya.",
+    "feat.f1t": "Tong yang betul", "feat.f1d": "Tong kitar semula biru, tong sisa am hitam/kelabu, dan tempat buang khas untuk e-sisa dan barang besar.",
+    "feat.f2t": "Menjelaskan sebab", "feat.f2d": "Bukan sekadar warna — mengapa barang itu di situ dan apa perlu dibuat sebelum dibuang.",
+    "feat.f3t": "Menangani barang bercampur", "feat.f3d": "Kotak piza dengan sisa bukan sama dengan kotak yang bersih. EcoRight memberitahu kes anda.",
+    "feat.f4t": "Tanya semula", "feat.f4d": "“Bagaimana jika ada sisa makanan?” Semak semula barang yang sama dengan satu soalan lagi.",
+    "feat.f5t": "Sejarah dan pandangan", "feat.f5d": "Setiap imbasan disimpan dan boleh dicari, serta ringkasan apa yang anda buang dan berapa banyak boleh dikitar semula.",
+    "feat.f6t": "Privasi secara lalai", "feat.f6d": "Tiada akaun, tiada iklan. Foto dikod semula sebelum dimuat naik, dan penggunaan untuk latihan adalah pilihan.",
+    "dl.kicker": "Muat turun", "dl.title": "Web, Android dan iOS",
+    "dl.sub": "Satu versi sumber terbuka merentas platform:",
+    "dl.webTitle": "Versi web", "dl.webText": "Berfungsi dalam mana-mana pelayar moden. Tiada pemasangan, sesuai untuk telefon dan komputer.",
+    "dl.webBtn": "Buka app.ecoright.net",
+    "dl.apkTitle": "APK Android", "dl.apkText": "Pasang APK selepas binaan yang disahkan diterbitkan di sini.",
+    "dl.apkBtn": "Muat turun APK",
+    "dl.apkNote": "Android mungkin meminta kebenaran memasang dari tapak ini. Semak checksum keluaran sebelum memasang.",
+    "dl.apkMissing": "APK baharu belum tersedia di sini. Gunakan aplikasi web atau bina daripada sumber.",
+    "dl.iosTitle": "iPhone / iPad", "dl.iosText": "Sumber iOS menggunakan versi yang sama. IPA memerlukan tandatangan dan profil peruntukan yang sesuai untuk dipasang.",
+    "dl.iosBtn": "Muat turun IPA",
+    "dl.iosMissing": "IPA baharu belum tersedia di sini. Bina daripada sumber; belum ada penyenaraian App Store.",
+    "hero.source": "Lihat kod sumber",
+    "foot.source": "Lihat sumber di GitHub", "foot.releases": "Binaan dan nota keluaran",
+    "foot.open": "Sumber terbuka: kod di bawah MIT OR Apache-2.0; kandungan di bawah CC BY 4.0. Penggunaan jenama mempunyai syarat berasingan.",
+    "foot.license": "Baca syarat lesen",
+    "privacy.kicker": "Privasi", "privacy.title": "Foto anda, hanya untuk menjawab soalan anda",
+    "privacy.text": "Foto dihantar ke pelayan kami dan NVIDIA NIM (inferens awan) untuk mengenal pasti barang. Penggunaan imbasan anda untuk menambah baik EcoRight adalah pilihan dan dimatikan secara lalai. Anda boleh memadam mana-mana imbasan, atau semua, dalam Tetapan.",
+    "privacy.link": "Baca dasar privasi penuh",
+    "faq.title": "Soalan",
+    "faq.q1": "Perlukah akaun?", "faq.a1": "Tidak. EcoRight tidak mencipta akaun, tidak menunjukkan iklan, dan tidak menjejak anda merentas aplikasi atau tapak lain.",
+    "faq.q2": "Tong mana yang dikenali?", "faq.a2": "Tong kitar semula biru Singapura, tong sisa am hitam/kelabu, dan tempat buang khas untuk e-sisa dan barang besar.",
+    "faq.q3": "Boleh guna luar talian?", "faq.a3": "Pengelasan memerlukan sambungan. Imbasan terkini disimpan pada peranti supaya sejarah masih boleh dibuka.",
+    "faq.q4": "Apa berlaku pada foto saya?", "faq.a4": "Ia dihantar ke pelayan kami dan pembekal AI hanya untuk mengelaskan barang. Dengan kebenaran anda, kami menyimpannya untuk menambah baik model; anda boleh memadamnya bila-bila masa.",
+    "foot.disclaimer": "EcoRight ialah panduan, bukan peraturan. Peraturan tempatan boleh berubah — jika ragu, semak dengan pihak berkuasa tempatan anda.",
+    "foot.contact": "Hubungi", "foot.privacy": "Dasar privasi", "foot.rights": "© 2026 EcoRight"
+  },
+  ta: {
+    "nav.how": "எப்படிப் பயன்படுத்துவது", "nav.features": "அம்சங்கள்", "nav.download": "பதிவிறக்கம்", "nav.privacy": "தனியுரிமை",
+    "hero.eyebrow": "சிங்கப்பூருக்கான கழிவு பிரிப்பு",
+    "hero.title": "உங்கள் கலத்தை உடனடியாக அறியுங்கள்.",
+    "hero.sub": "தூக்கி எறியப் போகும் பொருளைப் புகைப்படமாக எடுங்கள். சரியான கலத்தையும் காரணத்தையும் EcoRight சொல்கிறது — English, 中文, Bahasa Melayu, தமிழ்.",
+    "hero.web": "வலைப் பயன்பாட்டைத் திறக்கவும்", "hero.apk": "Android-க்கு பதிவிறக்கவும்",
+    "hero.badges": "இலவசம் · கணக்கு தேவையில்லை · விளம்பரங்கள் இல்லை",
+    "how.kicker": "எப்படிப் பயன்படுத்துவது", "how.title": "மூன்று படிகள், சில வினாடிகள்",
+    "how.sub": "பதிவு இல்லை, அமைப்பு இல்லை. பயன்பாட்டைத் திறந்து கேமராவைக் காட்டுங்கள்.",
+    "how.s1t": "புகைப்படம் எடுங்கள்", "how.s1d": "கேமராவைப் பயன்படுத்துங்கள் அல்லது கேலரியிலிருந்து படத்தைத் தேர்ந்தெடுங்கள்.",
+    "how.s2t": "பதிலைப் பெறுங்கள்", "how.s2d": "EcoRight பொருளை அடையாளம் கண்டு கலத்தைச் சொல்கிறது: நீல மறுசுழற்சிக் கலம், கருப்பு/சாம்பல் பொதுக் கழிவுக் கலம், அல்லது சிறப்பு கொட்டும் இடம்.",
+    "how.s3t": "காரணத்தை அறியுங்கள்", "how.s3d": "காரணத்தையும் தயாரிப்பு படிகளையும் படியுங்கள் — கழுவுங்கள், தட்டையாக்குங்கள், மூடியை அகற்றுங்கள் — ஐயம் இருந்தால் மீண்டும் கேளுங்கள்.",
+    "feat.kicker": "அம்சங்கள்", "feat.title": "உண்மையான வீட்டுக் கழிவுகளுக்காக",
+    "feat.sub": "அட்டவணை அல்ல: ஒவ்வொரு பதிலும் தன்னை விளக்குகிறது.",
+    "feat.f1t": "சரியான கலம்", "feat.f1d": "நீல மறுசுழற்சிக் கலம், கருப்பு/சாம்பல் பொதுக் கழிவுக் கலம், மின்னணுக் கழிவு மற்றும் பெரிய பொருட்களுக்கான சிறப்பு இடங்கள்.",
+    "feat.f2t": "காரணத்தை விளக்குகிறது", "feat.f2d": "நிறம் மட்டுமல்ல — ஏன் அங்கு சேர வேண்டும், கொட்டும் முன் என்ன செய்ய வேண்டும்.",
+    "feat.f3t": "கலப்புப் பொருட்களைக் கையாளும்", "feat.f3d": "உணவு மீதமுள்ள பீட்சா பெட்டி, சுத்தமான பெட்டியுடன் ஒன்றல்ல. EcoRight வித்தியாசத்தைச் சொல்கிறது.",
+    "feat.f4t": "மீண்டும் கேளுங்கள்", "feat.f4d": "“உணவு பட்டிருந்தால் என்ன?” இன்னொரு கேள்வியுடன் அதே பொருளை மீண்டும் சரிபார்க்கவும்.",
+    "feat.f5t": "வரலாறும் பார்வையும்", "feat.f5d": "ஒவ்வொரு ஸ்கேனும் சேமிக்கப்பட்டு தேடலாம்; நீங்கள் எதை வீசுகிறீர்கள், எவ்வளவு மறுசுழற்சி செய்யலாம் என்பதையும் காட்டும்.",
+    "feat.f6t": "இயல்பாகவே தனியுரிமை", "feat.f6d": "கணக்கு இல்லை, விளம்பரம் இல்லை. பதிவேற்றத்திற்கு முன் படங்கள் மீண்டும் குறியாக்கப்படும்; பயிற்சிக்கான பயன்பாடு உங்கள் விருப்பம்.",
+    "dl.kicker": "பதிவிறக்கம்", "dl.title": "Web, Android மற்றும் iOS",
+    "dl.sub": "அனைத்து தளங்களிலும் ஒரே திறந்த மூலப் பதிப்பு:",
+    "dl.webTitle": "வலைப் பதிப்பு", "dl.webText": "எந்த நவீன உலாவியிலும் இயங்கும். நிறுவல் தேவையில்லை, கைபேசி மற்றும் கணினியில் வேலை செய்யும்.",
+    "dl.webBtn": "app.ecoright.net திறக்கவும்",
+    "dl.apkTitle": "Android APK", "dl.apkText": "சரிபார்க்கப்பட்ட புதிய கட்டமைப்பு இங்கு வெளியிடப்பட்ட பிறகு APK-ஐ நிறுவலாம்.",
+    "dl.apkBtn": "APK பதிவிறக்கவும்",
+    "dl.apkNote": "இந்தத் தளத்திலிருந்து நிறுவ Android அனுமதி கேட்கலாம். நிறுவும் முன் வெளியீட்டின் checksum-ஐ சரிபார்க்கவும்.",
+    "dl.apkMissing": "புதிய APK இங்கு இன்னும் கிடைக்கவில்லை. வலைப் பயன்பாட்டைப் பயன்படுத்தவும் அல்லது மூலத்திலிருந்து கட்டமைக்கவும்.",
+    "dl.iosTitle": "iPhone / iPad", "dl.iosText": "iOS மூலமும் அதே பதிப்பைப் பயன்படுத்துகிறது. IPA-ஐ நிறுவ பொருத்தமான கையொப்பமும் provisioning profile-மும் தேவை.",
+    "dl.iosBtn": "IPA பதிவிறக்கவும்",
+    "dl.iosMissing": "புதிய IPA இங்கு இன்னும் கிடைக்கவில்லை. மூலத்திலிருந்து கட்டமைக்கவும்; App Store வெளியீடு இல்லை.",
+    "hero.source": "மூலக் குறியீட்டைப் பார்க்கவும்",
+    "foot.source": "GitHub-இல் மூலத்தைப் பார்க்கவும்", "foot.releases": "கட்டமைப்புகளும் வெளியீட்டுக் குறிப்புகளும்",
+    "foot.open": "திறந்த மூலம்: குறியீட்டிற்கு MIT OR Apache-2.0; உள்ளடக்கத்திற்கு CC BY 4.0. பிராண்டைப் பயன்படுத்த தனி விதிகள் உள்ளன.",
+    "foot.license": "உரிம விதிகளைப் படிக்கவும்",
+    "privacy.kicker": "தனியுரிமை", "privacy.title": "உங்கள் புகைப்படம், உங்கள் கேள்விக்கு மட்டும்",
+    "privacy.text": "பொருளை அடையாளம் காண புகைப்படங்கள் எங்கள் சேவையகத்திற்கும் NVIDIA NIM (மேகக் கணினி)க்கும் அனுப்பப்படும். EcoRight-ஐ மேம்படுத்த ஸ்கேன்களைப் பயன்படுத்துவது உங்கள் விருப்பம், இயல்பாக நிறுத்தப்பட்டுள்ளது. அமைப்புகளில் எந்த ஸ்கேனையும் அல்லது அனைத்தையும் நீக்கலாம்.",
+    "privacy.link": "முழு தனியுரிமைக் கொள்கையைப் படிக்க",
+    "faq.title": "கேள்விகள்",
+    "faq.q1": "கணக்கு தேவையா?", "faq.a1": "இல்லை. EcoRight கணக்கு உருவாக்காது, விளம்பரம் காட்டாது, பிற பயன்பாடுகளில் உங்களைக் கண்காணிக்காது.",
+    "faq.q2": "எந்தக் கலங்களை அறியும்?", "faq.a2": "சிங்கப்பூரின் நீல மறுசுழற்சிக் கலம், கருப்பு/சாம்பல் பொதுக் கழிவுக் கலம், மின்னணுக் கழிவு மற்றும் பெரிய பொருட்களுக்கான சிறப்பு இடங்கள்.",
+    "faq.q3": "இணையம் இல்லாமல் வேலை செய்யுமா?", "faq.a3": "வகைப்படுத்த இணைப்பு தேவை. சமீபத்திய ஸ்கேன்கள் சாதனத்தில் சேமிக்கப்படுவதால் வரலாறு திறக்கும்.",
+    "faq.q4": "என் புகைப்படங்களுக்கு என்ன ஆகும்?", "faq.a4": "பொருளை வகைப்படுத்த மட்டுமே எங்கள் சேவையகத்திற்கும் AI வழங்குநருக்கும் அனுப்பப்படும். உங்கள் அனுமதியுடன் மட்டுமே மாதிரியை மேம்படுத்த வைத்திருக்கிறோம்; எப்போது வேண்டுமானாலும் நீக்கலாம்.",
+    "foot.disclaimer": "EcoRight ஒரு வழிகாட்டி, விதிமுறை அல்ல. உள்ளூர் விதிகள் மாறலாம் — ஐயம் இருந்தால் உங்கள் உள்ளூர் அதிகாரத்திடம் சரிபார்க்கவும்.",
+    "foot.contact": "தொடர்பு", "foot.privacy": "தனியுரிமைக் கொள்கை", "foot.rights": "© 2026 EcoRight"
+  }
+};
+
+const META = {
+  en: { lang: "en", title: "EcoRight — Know your bin, instantly.", desc: "Photo-based waste sorting for Singapore. Find the right bin, understand why, and sort with confidence." },
+  zh: { lang: "zh-Hans", title: "EcoRight — 拍一张，就知道扔哪。", desc: "新加坡垃圾分类助手：拍照识别垃圾，告诉你该扔哪个桶并解释原因。" },
+  ms: { lang: "ms", title: "EcoRight — Kenali tong anda, serta-merta.", desc: "Pengasingan sisa untuk Singapura: ambil foto, kenali tong yang betul dan sebabnya." },
+  ta: { lang: "ta", title: "EcoRight — உங்கள் கலத்தை உடனடியாக அறியுங்கள்.", desc: "சிங்கப்பூருக்கான கழிவு பிரிப்பு: புகைப்படம் எடுத்து சரியான கலத்தை அறியுங்கள்." }
+};
+
+const SUPPORTED = ["en", "zh", "ms", "ta"];
+const STORE_KEY = "ecoright.site.lang";
+
+function detectLang() {
+  const fromQuery = new URLSearchParams(location.search).get("lang");
+  if (SUPPORTED.includes(fromQuery)) return fromQuery;
+  let saved = null;
+  try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
+  if (SUPPORTED.includes(saved)) return saved;
+  const nav = (navigator.language || "en").toLowerCase();
+  if (nav.startsWith("zh")) return "zh";
+  if (nav.startsWith("ms")) return "ms";
+  if (nav.startsWith("ta")) return "ta";
+  return "en";
+}
+
+function apply(lang) {
+  const dict = I18N[lang] || I18N.en;
+  const meta = META[lang] || META.en;
+  document.documentElement.lang = meta.lang;
+  document.title = meta.title;
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute("content", meta.desc);
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll(".langs button").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+  });
+}
+
+function initLang() {
+  const lang = detectLang();
+  apply(lang);
+  document.querySelectorAll(".langs button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const next = btn.dataset.lang;
+      try { localStorage.setItem(STORE_KEY, next); } catch (e) {}
+      apply(next);
+    });
+  });
+}
+
+// A missing or stale release manifest leaves both downloads unavailable.
+// Maintainers enable entries only after checking the actual signed artifacts.
+// HEAD confirms availability, not their signature, checksum or installability.
+function validArtifact(artifact, platform, version) {
+  if (!artifact || artifact.version !== version || typeof artifact.file !== "string") return false;
+  const extension = platform === "android" ? ".apk" : ".ipa";
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(artifact.file)
+      || !artifact.file.startsWith("ecoright-" + version + "-")
+      || !artifact.file.endsWith(extension)
+      || !/^[0-9]+(?:\.[0-9]+)*$/.test(String(artifact.build))
+      || !Number.isSafeInteger(artifact.bytes) || artifact.bytes <= 0
+      || !/^[a-f0-9]{64}$/.test(artifact.sha256)) return false;
+  return platform !== "ios" || (
+    ["development", "ad-hoc"].includes(artifact.distribution)
+    && typeof artifact.installation === "string" && artifact.installation.trim().length > 0
+  );
+}
+
+async function initDownloads() {
+  const version = document.querySelector('meta[name="ecoright-version"]').content;
+  document.querySelectorAll("[data-source-version]").forEach(function (el) { el.textContent = version; });
+  if (!window.fetch) return;
+  try {
+    const response = await fetch("assets/releases.json", { cache: "no-store" });
+    if (!response.ok) return;
+    const release = await response.json();
+    if (!release || release.version !== version) return;
+    await Promise.all(["android", "ios"].map(async function (platform) {
+      const artifact = release[platform];
+      if (!validArtifact(artifact, platform, version)) return;
+      const href = "/download/" + encodeURIComponent(artifact.file);
+      try {
+        const available = await fetch(href, { method: "HEAD", cache: "no-store" });
+        if (!available.ok) return;
+        const length = available.headers.get("Content-Length");
+        if (length !== null && Number(length) !== artifact.bytes) return;
+        const link = document.querySelector('[data-download="' + platform + '"]');
+        const details = document.querySelector('[data-release-details="' + platform + '"]');
+        link.setAttribute("href", href);
+        link.setAttribute("download", artifact.file);
+        details.querySelector("[data-release-size]").textContent = "v" + version + " (" + artifact.build + ") · " + artifact.bytes + " bytes";
+        details.querySelector("[data-release-sha]").textContent = artifact.sha256;
+        if (platform === "ios") {
+          const installation = document.querySelector("[data-ios-installation]");
+          installation.textContent = artifact.installation;
+          installation.hidden = false;
+        }
+        link.hidden = false;
+        details.hidden = false;
+        document.querySelector('[data-download-missing="' + platform + '"]').hidden = true;
+      } catch (error) { /* Keep this platform unavailable without hiding the other one. */ }
+    }));
+  } catch (error) { /* Source-only releases need no downloadable binaries. */ }
+}
+
+// First-party page views: no cookies, no third party. The deployment stores
+// them next to the classification dataset and shows them in the admin console.
+function trackPageview() {
+  try {
+    var id = null;
+    try { id = localStorage.getItem("ecoright.site.session"); } catch (e) {}
+    if (!id) {
+      id = "site-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      try { localStorage.setItem("ecoright.site.session", id); } catch (e) {}
+    }
+    fetch("/api/events", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        kind: "pageview",
+        path: location.pathname,
+        referrer: document.referrer,
+        lang: (document.documentElement.lang || "en").slice(0, 2).toLowerCase(),
+        platform: "site",
+        session_id: id
+      })
+    }).catch(function () {});
+  } catch (e) {}
+}
+
+initLang();
+initDownloads();
+trackPageview();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <rect width="1024" height="500" fill="#0F766E"/>
+  <circle cx="186" cy="250" r="118" fill="#FFFFFF" opacity="0.08"/>
+  <g transform="translate(70,134) scale(0.226)">
+    <!-- Original sorting-cell mark; same geometry as brand/icon.svg. -->
+    <path fill="#FFFFFF" fill-rule="evenodd" d="M480 208 Q512 190 544 208 L784 346 Q816 364 816 400 V624 Q816 660 784 678 L544 816 Q512 834 480 816 L240 678 Q208 660 208 624 V400 Q208 364 240 346 Z M304 500 L384 420 L472 508 L660 320 L740 400 L472 668 Z"/>
+  </g>
+  <text x="348" y="248" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="78" font-weight="800" letter-spacing="-2">EcoRight</text>
+  <text x="352" y="308" fill="#D9F2EC" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="500">Know your bin, instantly.</text>
+  <text x="352" y="362" fill="#9FE3D6" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Snap a photo · Get the right bin · Singapore</text>
+</svg>

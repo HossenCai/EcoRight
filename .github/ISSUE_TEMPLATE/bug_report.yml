@@ -1,0 +1,70 @@
+name: Bug report
+description: Something behaves differently from what the docs say
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not include API keys, `.env` contents,
+        or photos of people. For security issues, use SECURITY.md instead.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options:
+        - Web app (consumer)
+        - Admin Control Room
+        - Mobile app (iOS)
+        - Mobile app (Android)
+        - API / self-hosted backend
+        - Rules / classification output
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From Cargo.toml, the app's Settings screen, or the page footer.
+      placeholder: "0.1.0 (include Android versionCode / iOS build number if available)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the error message and `error_code` if the API returned one.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser or device, and how you run the backend (Docker, cargo, hosted).
+      placeholder: |
+        macOS 14.6 / Safari 18
+        Backend: docker compose, self-hosted, model = ...
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: This is not a security vulnerability (those go to SECURITY.md).
+          required: true

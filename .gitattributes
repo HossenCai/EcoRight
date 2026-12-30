@@ -1,0 +1,4 @@
+# Private historical material is retained in Git, not in source distributions.
+/internal export-ignore
+/internal/** export-ignore
+/scripts/archive-snapshot.sh export-ignore

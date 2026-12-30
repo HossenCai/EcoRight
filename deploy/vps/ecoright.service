@@ -1,0 +1,33 @@
+# Managed by deploy/vps/install.sh. Local overrides: systemctl edit ecoright.
+[Unit]
+Description=EcoRight API and admin console
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=ecoright
+Group=ecoright
+WorkingDirectory=/opt/ecoright/current
+EnvironmentFile=/etc/ecoright/ecoright.env
+# ExecStart assignments intentionally override EnvironmentFile for fixed paths,
+# the loopback-only API, and mandatory admin authentication.
+ExecStart=/usr/bin/env ECORIGHT_BIND=127.0.0.1 ECORIGHT_PORT=3006 ECORIGHT_DATA_DIR=/var/lib/ecoright ECORIGHT_RULES_DIR=/opt/ecoright/current/rules ECORIGHT_INSECURE_LOCAL_ADMIN=false /opt/ecoright/current/ecoright-api
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ecoright
+RestrictSUIDSGID=true
+LockPersonality=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

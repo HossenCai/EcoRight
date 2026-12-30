@@ -1,0 +1,107 @@
+name: ecoright
+
+# Raspberry Pi 400 deployment.
+#
+# The `api` image is a generic runtime; the application itself lives in ./app
+# and is mounted read-only. Updating the backend means replacing
+# ./app/ecoright-api and restarting — never rebuilding the image.
+
+services:
+  api:
+    image: ecoright-api-runtime:1
+    build:
+      context: ../..
+      dockerfile: deploy/pi/api.Dockerfile
+    container_name: ecoright-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Run install.sh or set ADMIN_TOKEN in deploy/pi/.env}
+      ECORIGHT_INSECURE_LOCAL_ADMIN: "false"
+      # Container-internal paths win over anything set in .env.
+      ECORIGHT_DATA_DIR: /opt/ecoright/data
+      ECORIGHT_PORT: "3006"
+      ECORIGHT_BIND: 0.0.0.0
+    ports:
+      - "${API_BIND:-127.0.0.1}:${API_PORT:-3006}:3006"
+    volumes:
+      # create_host_path is off for staged files: a missing artifact must fail
+      # loudly instead of Docker silently creating an empty directory.
+      - type: bind
+        source: ./app/ecoright-api
+        target: /opt/ecoright/ecoright-api
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./app/rules
+        target: /opt/ecoright/rules
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./app/web
+        target: /opt/ecoright/web
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./data:/opt/ecoright/data
+    user: "${ECORIGHT_UID:-1000}:${ECORIGHT_GID:-1000}"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3006/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    image: nginx:alpine
+    container_name: ecoright-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8086}:80"
+    volumes:
+      # Only the consumer entry point and its assets are exposed here; the
+      # admin console stays on the API port.
+      - type: bind
+        source: ./app/web/index.html
+        target: /usr/share/nginx/html/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./app/web/assets
+        target: /usr/share/nginx/html/assets
+        read_only: true
+        bind:
+          create_host_path: false
+      # Marketing site for ecoright.net / www.ecoright.net.
+      - type: bind
+        source: ./app/web/site
+        target: /usr/share/nginx/html/site
+        read_only: true
+        bind:
+          create_host_path: false
+      # APK downloads. deploy.sh creates this directory so nginx never mounts
+      # a missing path.
+      - type: bind
+        source: ./app/downloads
+        target: /usr/share/nginx/html/downloads
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

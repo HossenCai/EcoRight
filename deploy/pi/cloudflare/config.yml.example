@@ -1,0 +1,39 @@
+# Cloudflare Tunnel ingress rules for the Raspberry Pi deployment.
+#
+# Used by the CLI-managed tunnel (deploy/pi/CLOUDFLARE.md, method B).
+# Dashboard-managed tunnels keep these rules in the Zero Trust console instead.
+#
+# Steps:
+#   1. Replace app.ecoright.net / admin.ecoright.net if you use another domain.
+#   2. Replace <TUNNEL_ID> with the ID printed by `cloudflared tunnel create`.
+#   3. Copy this file to /etc/cloudflared/config.yml on the Pi.
+#   4. sudo cloudflared tunnel ingress validate
+#
+# cloudflared only makes outbound connections to Cloudflare; ports 3006/8086
+# stay LAN-only and no router port forwarding is needed.
+
+tunnel: ecoright
+credentials-file: /etc/cloudflared/<TUNNEL_ID>.json
+
+ingress:
+  # Consumer web: nginx serves the app and proxies the consumer API allowlist
+  # and /health. History images use the session-scoped image endpoint; the
+  # uploads directory is never published. Public — this is what visitors use.
+  - hostname: app.ecoright.net
+    service: http://localhost:8086
+
+  # Admin console and admin API. Protect this hostname with Cloudflare Access;
+  # never publish it without an Access policy.
+  - hostname: admin.ecoright.net
+    service: http://localhost:3006
+
+  # Marketing site (four languages, APK download, privacy policy). Served by
+  # the second server block in nginx.conf on the same container as app.*.
+  - hostname: ecoright.net
+    service: http://localhost:8086
+
+  - hostname: www.ecoright.net
+    service: http://localhost:8086
+
+  # Refuse every other hostname.
+  - service: http_status:404

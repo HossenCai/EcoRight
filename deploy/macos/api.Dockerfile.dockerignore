@@ -1,0 +1,18 @@
+# Dockerfile-specific allowlist: never send .env, uploads, backups, the native
+# target directory or the staged Raspberry Pi deployment to the Docker builder.
+**
+!Cargo.toml
+!Cargo.lock
+!crates/
+!crates/**
+!rules/
+!rules/**
+!web/
+!web/admin/
+!web/admin/**
+!web/privacy.html
+!LICENSE-MIT
+!LICENSE-APACHE
+!LICENSE-CONTENT
+!TRADEMARKS.md
+!THIRD_PARTY_NOTICES.md

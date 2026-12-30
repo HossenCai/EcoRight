@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  rust:
+    name: Rust tests on public source
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        toolchain: [stable, '1.88.0']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export verification copy before building
+        run: python3 -B scripts/export-public-source.py "$RUNNER_TEMP/ecoright-verify" --release-contract
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ runner.temp }}/ecoright-verify -> target
+      - name: Test and build the exported Rust workspace
+        working-directory: ${{ runner.temp }}/ecoright-verify
+        run: |
+          cargo test --workspace --locked
+          cargo build --locked -p ecoright-api
+          python3 -B scripts/test-api.py
+          python3 -B scripts/test-web-server.py
+
+  source:
+    name: Public source guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export the real release tree before tests create files
+        run: python3 -B scripts/export-public-source.py "$RUNNER_TEMP/public-source" --release-contract
+      - run: python3 -B scripts/check-public-source.py
+      - name: Validate exactly the tree that would be published
+        run: |
+          python3 -B "$RUNNER_TEMP/public-source/scripts/check-public-source.py" --directory "$RUNNER_TEMP/public-source"
+          python3 -B "$RUNNER_TEMP/public-source/scripts/check-public-tree.py" --directory "$RUNNER_TEMP/public-source"
+          python3 -B scripts/project-version.py check
+      - name: Regression tests, isolated from the publication tree
+        run: |
+          python3 -B scripts/test-project-version.py
+          python3 -B scripts/test-mobile-artifact.py
+          python3 -B scripts/test-vps-deploy.py
+          python3 -B scripts/test-vps-docker-deploy.py
+          python3 -B scripts/test-release-compliance.py
+          python3 -B scripts/test-public-source.py
+          python3 -B scripts/test-public-tree.py
+          python3 -B scripts/test-release-workflow.py
+      - name: Scan the exported source with Gitleaks
+        run: |
+          version=8.30.1
+          curl -fsSL -o /tmp/gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz"
+          curl -fsSL -o /tmp/gitleaks-checksums.txt "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_checksums.txt"
+          cd /tmp
+          grep " gitleaks_${version}_linux_x64.tar.gz$" gitleaks-checksums.txt | sed "s/gitleaks_${version}_linux_x64.tar.gz/gitleaks.tar.gz/" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          /tmp/gitleaks dir "$RUNNER_TEMP/public-source" --redact --no-banner
+
+  dependencies:
+    name: Rust dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo install cargo-audit --locked --version 0.23.0
+      - run: cargo audit --deny unsound --deny yanked
+
+  web:
+    name: Web tests on public source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export verification copy
+        run: python3 -B scripts/export-public-source.py "$RUNNER_TEMP/ecoright-verify" --release-contract
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check and package the exported web source
+        working-directory: ${{ runner.temp }}/ecoright-verify
+        run: |
+          python3 -B scripts/project-version.py check
+          node --check web/assets/app.js
+          node --check web/admin/admin.js
+          node --test scripts/test-web-api-base.mjs scripts/test-release-security.mjs scripts/test-site-release.mjs
+          bash scripts/release-web.sh
+
+  mobile:
+    name: Mobile checks on public source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export verification copy
+        run: python3 -B scripts/export-public-source.py "$RUNNER_TEMP/ecoright-verify" --release-contract
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ runner.temp }}/ecoright-verify/mobile/ecoright-mobile/package-lock.json
+      - name: Typecheck and export both platforms (not signed native builds)
+        working-directory: ${{ runner.temp }}/ecoright-verify/mobile/ecoright-mobile
+        run: |
+          npm ci
+          node --test ../../scripts/test-session-isolation.mjs ../../scripts/test-branding-sync.mjs
+          npm run typecheck
+          node -e "require('@expo/fingerprint').createFingerprintAsync(process.cwd()).then(result => console.log(result.hash)).catch(error => { console.error(error); process.exitCode = 1; })"
+          npm audit --audit-level=moderate
+          npx expo export --platform ios --platform android --output-dir dist-ci

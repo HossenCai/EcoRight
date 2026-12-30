@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Original EcoRight sorting-cell mark; see brand/README.md. -->
+  <!-- Admin console palette. -->
+  <rect width="1024" height="1024" fill="#0A1013"/>
+  <path fill="#2DD4BF" fill-rule="evenodd" d="M480 208 Q512 190 544 208 L784 346 Q816 364 816 400 V624 Q816 660 784 678 L544 816 Q512 834 480 816 L240 678 Q208 660 208 624 V400 Q208 364 240 346 Z M304 500 L384 420 L472 508 L660 320 L740 400 L472 668 Z"/>
+</svg>

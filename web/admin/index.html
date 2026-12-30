@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1013">
+<title>EcoRight Control Room</title>
+<link rel="stylesheet" href="admin.css?v=20261031-6">
+<link rel="icon" href="favicon.svg?v=dc08490607fc" sizes="any" type="image/svg+xml">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="a-brand" viewBox="0 0 1024 1024"><path data-brand-mark fill="currentColor" fill-rule="evenodd" d="M480 208 Q512 190 544 208 L784 346 Q816 364 816 400 V624 Q816 660 784 678 L544 816 Q512 834 480 816 L240 678 Q208 660 208 624 V400 Q208 364 240 346 Z M304 500 L384 420 L472 508 L660 320 L740 400 L472 668 Z"/></symbol>
+    <symbol id="a-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="a-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="a-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></symbol>
+    <symbol id="a-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="a-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17.5H6.5A2.5 2.5 0 0 0 4 22Z"/><path d="M4 19.5V4.5M8 7h8M8 11h6"/></symbol>
+    <symbol id="a-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+    <symbol id="a-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
+    <symbol id="a-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="a-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="a-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7M6 7l1 13a1.5 1.5 0 0 0 1.5 1.4h7A1.5 1.5 0 0 0 17 20l1-13"/></symbol>
+    <symbol id="a-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="a-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ LOGIN ============ -->
+<div class="gate" id="loginGate">
+  <form class="gate-card" id="loginForm">
+    <div class="gate-mark"><svg width="38" height="38" aria-hidden="true"><use href="#a-brand"/></svg></div>
+    <h1>EcoRight Control Room</h1>
+    <p>Operations console for classification quality, the training dataset and Singapore's rule set.</p>
+    <label class="label" for="tokenInput">Admin token</label>
+    <input class="input" id="tokenInput" type="password" autocomplete="current-password" placeholder="ADMIN_TOKEN">
+    <div class="gate-error" id="loginError"></div>
+    <button class="btn btn-primary" type="submit" style="width:100%;margin-top:10px">Enter console</button>
+    <p class="hint">If <span class="mono">ADMIN_TOKEN</span> is not set on the server, leave this blank.</p>
+  </form>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="app" id="app" hidden>
+  <aside class="sidebar">
+    <div class="side-brand">
+      <div class="side-mark"><svg width="30" height="30" aria-hidden="true"><use href="#a-brand"/></svg></div>
+      <div class="side-name">EcoRight<small>Control Room</small></div>
+    </div>
+    <nav class="side-nav" aria-label="Admin sections">
+      <button class="side-link" data-view="overview" aria-current="page"><svg><use href="#a-grid"/></svg><span>Overview</span></button>
+      <button class="side-link" data-view="traffic"><svg><use href="#a-chart"/></svg><span>Traffic</span></button>
+      <button class="side-link" data-view="dataset"><svg><use href="#a-db"/></svg><span>Dataset</span></button>
+      <button class="side-link" data-view="rules"><svg><use href="#a-book"/></svg><span>Rules</span></button>
+      <button class="side-link" data-view="system"><svg><use href="#a-cog"/></svg><span>System</span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="side-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Checking API…</span></div>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn">Sign out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Overview</h1>
+        <div class="crumb" id="pageCrumb">Dataset health at a glance</div>
+      </div>
+      <div class="topbar-actions">
+        <span class="api-pill"><span class="status-dot" id="apiDot"></span><span id="apiLabel">—</span></span>
+        <button class="btn btn-ghost btn-sm" id="refreshBtn"><svg><use href="#a-refresh"/></svg>Refresh</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ============ OVERVIEW ============ -->
+      <section class="panel-view" id="view-overview">
+        <div class="kpi-grid">
+          <div class="kpi accent"><div class="k-label">Training records</div><div class="k-value" id="kpiRecords">—</div><div class="k-sub" id="kpiRecordsSub">—</div></div>
+          <div class="kpi"><div class="k-label">Consented</div><div class="k-value" id="kpiConsent">—</div><div class="k-sub" id="kpiConsentSub">—</div></div>
+          <div class="kpi"><div class="k-label">Stored images</div><div class="k-value" id="kpiImages">—</div><div class="k-sub" id="kpiImagesSub">—</div></div>
+          <div class="kpi"><div class="k-label">Avg confidence</div><div class="k-value" id="kpiConfidence">—</div><div class="k-sub" id="kpiConfidenceSub">—</div></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px">
+          <div class="card">
+            <div class="card-head"><h2>Recent classifications</h2><span class="hint" id="recentHint">—</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th></th><th>Item</th><th>Category</th><th>Platform</th><th>When</th><th></th></tr></thead>
+                <tbody id="recentBody"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Category mix</h2><span class="hint">all time</span></div>
+            <div class="bars" id="categoryBars"></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card"><div class="card-head"><h2>Conversations</h2></div><div class="k-value" id="kpiConversations" style="font-size:1.6rem;font-weight:800">—</div><div class="k-sub" style="color:var(--muted);font-size:0.74rem;margin-top:4px">user + assistant turns stored</div></div>
+          <div class="card"><div class="card-head"><h2>Feedback events</h2></div><div class="k-value" id="kpiFeedback" style="font-size:1.6rem;font-weight:800">—</div><div class="k-sub" style="color:var(--muted);font-size:0.74rem;margin-top:4px">ratings and corrections</div></div>
+          <div class="card"><div class="card-head"><h2>Failures</h2></div><div class="k-value" id="kpiFailures" style="font-size:1.6rem;font-weight:800">—</div><div class="k-sub" style="color:var(--muted);font-size:0.74rem;margin-top:4px">model errors kept for diagnosis</div></div>
+        </div>
+      </section>
+
+      <!-- ============ TRAFFIC ============ -->
+      <section class="panel-view" id="view-traffic" hidden>
+        <div class="kpi-grid">
+          <div class="kpi accent"><div class="k-label">Page views</div><div class="k-value" id="tPageviews">—</div><div class="k-sub" id="tPageviewsSub">—</div></div>
+          <div class="kpi"><div class="k-label">Visitors</div><div class="k-value" id="tVisitors">—</div><div class="k-sub">distinct app sessions</div></div>
+          <div class="kpi"><div class="k-label">Classifications</div><div class="k-value" id="tClassify">—</div><div class="k-sub">same window</div></div>
+          <div class="kpi"><div class="k-label">Classify / view</div><div class="k-value" id="tRate">—</div><div class="k-sub">visits that end in a scan</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-head">
+            <h2>Daily traffic</h2>
+            <select class="input" id="trafficRange" style="width:auto" aria-label="Traffic window">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+          </div>
+          <div class="bars two-col" id="trafficDays"><div class="empty">Loading…</div></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px">
+          <div class="card"><div class="card-head"><h2>Referrers</h2><span class="hint">page views</span></div><div class="bars" id="trafficReferrers"><div class="empty">Loading…</div></div></div>
+          <div class="card"><div class="card-head"><h2>Countries</h2><span class="hint">Cloudflare geo</span></div><div class="bars" id="trafficCountries"><div class="empty">Loading…</div></div></div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px">
+          <div class="card"><div class="card-head"><h2>Devices</h2></div><div class="bars" id="trafficDevices"><div class="empty">Loading…</div></div></div>
+          <div class="card"><div class="card-head"><h2>Platforms</h2></div><div class="bars" id="trafficPlatforms"><div class="empty">Loading…</div></div></div>
+          <div class="card"><div class="card-head"><h2>Languages</h2></div><div class="bars" id="trafficLanguages"><div class="empty">Loading…</div></div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card"><div class="card-head"><h2>Top pages</h2></div><div class="bars" id="trafficPaths"><div class="empty">Loading…</div></div></div>
+          <div class="card"><div class="card-head"><h2>Events</h2></div><div class="bars" id="trafficEvents"><div class="empty">Loading…</div></div></div>
+        </div>
+      </section>
+
+      <!-- ============ DATASET ============ -->
+      <section class="panel-view" id="view-dataset" hidden>
+        <div class="filters">
+          <div class="field"><label class="label" for="dsFrom">From</label><input class="input" id="dsFrom" type="date"></div>
+          <div class="field"><label class="label" for="dsTo">To</label><input class="input" id="dsTo" type="date"></div>
+          <div class="field"><label class="label" for="dsPlatform">Platform</label>
+            <select class="input" id="dsPlatform"><option value="">All</option><option value="web">Web</option><option value="ios">iOS</option><option value="android">Android</option><option value="api">API</option></select>
+          </div>
+          <label class="check"><input type="checkbox" id="dsConsent">Consented only</label>
+          <button class="btn btn-ghost" id="dsApply"><svg><use href="#a-refresh"/></svg>Apply</button>
+          <button class="btn btn-primary" id="dsExportJsonl"><svg><use href="#a-download"/></svg>Export JSONL</button>
+          <button class="btn btn-ghost" id="dsExportJson"><svg><use href="#a-download"/></svg>JSON</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Training records</h2><span class="hint" id="dsCount">—</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th></th><th>Record</th><th>Item / question</th><th>Category</th><th>Conf.</th><th>Platform</th><th>Consent</th><th>When</th><th></th></tr></thead>
+              <tbody id="dsBody"><tr><td colspan="9" class="empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
+            <span class="hint" id="dsPage">—</span>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-ghost btn-sm" id="dsPrev">Previous</button>
+              <button class="btn btn-ghost btn-sm" id="dsNext">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RULES ============ -->
+      <section class="panel-view" id="view-rules" hidden>
+        <div class="filters">
+          <div class="field wide"><label class="label" for="rulesSearch">Search rules</label><input class="input" id="rulesSearch" placeholder="Item, category or bin…"></div>
+          <button class="btn btn-primary" id="ruleAdd">Add rule</button>
+          <button class="btn btn-ghost" id="rulesImport">Import</button>
+          <button class="btn btn-ghost" id="rulesExport">Export</button>
+          <button class="btn btn-ghost" id="rulesBulk">Bulk editor</button>
+          <button class="btn btn-ghost" id="rulesRefresh">Reload</button>
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-head"><h2>Additional guidance</h2><span class="hint">natural language, appended to every prompt</span></div>
+          <p class="hint" style="margin-top:0">Use this for rules that are awkward as item/condition rows, or for long operator notes. It overrides the structured rules when they conflict. Saves apply to the next classification.</p>
+          <textarea class="input textarea" id="rulesGuidance" rows="6" placeholder="e.g. Coffee capsules are general waste even when clean. Soiled paper food containers always go to the black bin."></textarea>
+          <div class="pool-actions"><button class="btn btn-primary" id="rulesGuidanceSave">Save guidance</button><span class="hint" id="rulesGuidanceState"></span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Singapore rule set</h2><span class="hint" id="rulesCount">—</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>Category</th><th>Bin</th><th>Conditions</th><th></th></tr></thead>
+              <tbody id="rulesBody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SYSTEM ============ -->
+      <section class="panel-view" id="view-system" hidden>
+        <div class="card" style="margin-bottom:14px" id="poolCard" hidden>
+          <div class="card-head">
+            <h2>Model services</h2>
+            <span class="hint" id="poolHint">—</span>
+          </div>
+          <p class="pool-intro">
+            Every request goes to one of the services below. By default the pool picks the
+            fastest healthy one (<span class="mono">least_latency</span>) and fails over when it
+            breaks. Untick a service to keep it out of rotation even while it is healthy —
+            the change applies to the next request, no restart.
+          </p>
+          <div class="stack" id="poolList"><div class="empty">Loading…</div></div>
+          <div class="pool-actions">
+            <button class="btn btn-primary btn-sm" id="poolSave">Apply selection</button>
+            <button class="btn btn-ghost btn-sm" id="poolAuto">Use all (auto)</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h2>Service</h2></div>
+            <div class="stack" id="systemStack"><div class="empty">Loading…</div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>API endpoints</h2></div>
+            <div class="stack">
+              <div class="stack-row"><span class="mono">GET /health</span><span class="muted">liveness</span></div>
+              <div class="stack-row"><span class="mono">POST /api/classify</span><span class="muted">image → bins</span></div>
+              <div class="stack-row"><span class="mono">GET /api/history</span><span class="muted">saved scans</span></div>
+              <div class="stack-row"><span class="mono">POST /api/feedback</span><span class="muted">ratings / corrections</span></div>
+              <div class="stack-row"><span class="mono">POST /api/conversation</span><span class="muted">chat turns</span></div>
+              <div class="stack-row"><span class="mono">GET /api/admin/dataset/export</span><span class="muted">training export</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="card-head"><h2>Data layout</h2></div>
+          <pre class="json">data/
+├── uploads/YYYY-MM/{file_id}.jpg     original images
+├── uploads/YYYY-MM/{file_id}.json    sidecar: upload + result
+├── dataset/records/YYYY-MM.jsonl     classification records
+├── dataset/conversations/YYYY-MM.jsonl
+└── dataset/feedback.jsonl</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div><h2 id="modalTitle">Record</h2><p id="modalSub"></p></div>
+      <button class="btn btn-ghost btn-sm" id="modalClose" aria-label="Close"><svg><use href="#a-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="admin.js?v=20261031-6"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Repository-root context: send only runtime build inputs and release notices.
+# This Dockerfile-specific allowlist takes precedence over root .dockerignore.
+**
+!deploy/
+!deploy/pi/
+!deploy/pi/api.Dockerfile
+!deploy/pi/api.Dockerfile.dockerignore
+!deploy/pi/entrypoint.sh
+!LICENSE-MIT
+!LICENSE-APACHE
+!LICENSE-CONTENT
+!TRADEMARKS.md
+!THIRD_PARTY_NOTICES.md

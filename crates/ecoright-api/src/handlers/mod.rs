@@ -1,0 +1,11 @@
+pub mod admin_images;
+pub mod admin_rules;
+pub mod analytics;
+pub mod auth;
+pub mod batch;
+pub mod classification;
+pub mod dataset;
+pub mod history;
+pub mod rules;
+pub mod upload;
+mod image_input;

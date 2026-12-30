@@ -1,0 +1,54 @@
+# Historical design example; runtime configuration uses environment variables only.
+# See .env.example. This YAML file is not loaded by the API.
+# EcoRight Configuration
+
+# Server settings
+server:
+  host: "0.0.0.0"
+  port: 3006
+  request_timeout: 60
+  max_body_size: 10485760  # 10MB
+
+# Storage settings
+storage:
+  upload_dir: "./uploads"
+  rules_dir: "./rules"
+  max_file_size: 10485760  # 10MB
+  allowed_types:
+    - "image/jpeg"
+    - "image/png"
+
+# LLM settings
+llm:
+  provider: "mock"  # Options: mock, openai
+  api_key: ""  # Set via environment variable LLM_API_KEY
+  model: "gpt-4o"
+  max_tokens: 2048
+  temperature: 0.0
+  timeout: 30
+  max_retries: 3
+  prompt_strategy: "single_step"  # Options: single_step, two_step
+
+# Rule engine settings
+rules:
+  hot_reload: true
+  reload_interval: 5  # seconds
+  
+# Evaluation settings
+evaluation:
+  test_cases_dir: "./test-cases"
+  reports_dir: "./reports"
+  concurrency: 5
+  timeout: 60
+  
+# Logging settings
+logging:
+  level: "info"  # Options: trace, debug, info, warn, error
+  format: "json"  # Options: json, pretty
+
+# i18n settings
+i18n:
+  default_lang: "en"
+  supported_langs:
+    - "en"
+    - "zh"

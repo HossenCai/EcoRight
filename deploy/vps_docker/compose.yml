@@ -1,0 +1,121 @@
+name: ecoright-vps-docker
+services:
+  api:
+    image: ecoright-vps-docker-api:${ECORIGHT_VERSION:-local}
+    build:
+      context: ../..
+      dockerfile: deploy/vps_docker/Dockerfile
+      # Builder and runtime target the host architecture; avoid QEMU emulation on 1 GB VPS.
+      args: {}
+    restart: unless-stopped
+    env_file:
+      - .api.env
+    environment:
+      RUST_LOG: ${RUST_LOG:-info}
+      ECORIGHT_BIND: 0.0.0.0
+      ECORIGHT_PORT: 3006
+      ECORIGHT_DATA_DIR: /var/lib/ecoright
+      ECORIGHT_RULES_DIR: /app/rules
+      ECORIGHT_INSECURE_LOCAL_ADMIN: "false"
+    volumes:
+      - ./data:/var/lib/ecoright
+    expose:
+      - "3006"
+    networks:
+      - backend
+    # Compose's local engine honors these limits. Size conservatively; verify under real load.
+    mem_limit: ${API_MEMORY_LIMIT:-512m}
+    cpus: ${API_CPUS:-0.80}
+    pids_limit: 128
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3006/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    ports:
+      - "${API_BIND:-127.0.0.1}:${API_PORT:-3006}:3006"
+    logging:
+      driver: json-file
+      options:
+        max-size: ${API_LOG_MAX_SIZE:-10m}
+        max-file: ${API_LOG_MAX_FILES:-3}
+
+  web:
+    image: ecoright-vps-docker-web:${ECORIGHT_VERSION:-local}
+    build:
+      context: ../..
+      dockerfile: deploy/vps_docker/Dockerfile
+      target: web
+      args: {}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8086}:8086"
+    volumes:
+      - ./downloads:/usr/share/nginx/html/downloads:ro
+    networks:
+      - backend
+      - ingress
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8086/nginx-health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    mem_limit: ${WEB_MEMORY_LIMIT:-96m}
+    cpus: ${WEB_CPUS:-0.20}
+    pids_limit: 64
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:rw,noexec,nosuid,size=8m,uid=101,gid=101,mode=0755
+      - /var/run:rw,noexec,nosuid,size=2m,uid=101,gid=101,mode=0755
+      - /tmp:rw,noexec,nosuid,size=4m,uid=101,gid=101,mode=0755
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: ${EDGE_LOG_MAX_SIZE:-10m}
+        max-file: ${EDGE_LOG_MAX_FILES:-3}
+    profiles: [edge, tunnel]
+
+  # Optional outbound-only Cloudflare Tunnel. Configure a remotely managed tunnel
+  # and provide the tunnel token in .env; no public host port is opened by this service.
+  cloudflared:
+    image: ${CLOUDFLARED_IMAGE:-cloudflare/cloudflared:latest}
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "run", "--token", "${TUNNEL_TOKEN:-}"]
+    depends_on:
+      - web
+    networks:
+      - ingress
+    # Keep cloudflared off backend; nginx routes the admin Host to api:3006.
+    mem_limit: ${TUNNEL_MEMORY_LIMIT:-96m}
+    cpus: ${TUNNEL_CPUS:-0.20}
+    pids_limit: 64
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    profiles: [tunnel]
+    logging:
+      driver: json-file
+      options:
+        max-size: ${EDGE_LOG_MAX_SIZE:-10m}
+        max-file: ${EDGE_LOG_MAX_FILES:-3}
+
+networks:
+  backend:
+    driver: bridge
+  ingress:
+    driver: bridge
